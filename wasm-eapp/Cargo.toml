@@ -1,0 +1,18 @@
+cargo-features = ["per-package-target"]
+
+[package]
+name = "wasm-eapp"
+version = "0.1.0"
+edition = "2024"
+forced-target = "riscv64gc-unknown-none-elf"
+
+[dependencies]
+anyhow = { version = "1.0", default-features = false }
+eapp = { git = "https://github.com/hertelukas/rust-sdk.git" }
+shared = { path = "../shared" }
+wasmtime = { version = "33.0.0", default-features = false, features = ["runtime", "gc", "gc-drc", "gc-null", "custom-virtual-memory", "custom-native-signals", "component-model", "pulley"] }
+bytemuck = "1.23.1"
+thiserror = { version = "2.0.12", default-features = false }
+
+[build-dependencies]
+cc = "1.0"
